@@ -84,7 +84,7 @@
 | 命令 | xhs | douyin | tiktok | bilibili | kuaishou | weibo | xianyu | taobao | jd | x | youtube | 12306 | jimeng | maoyan | mteam | discord |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | item get | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ○ | ✓ | ✓ | ✓ | — | — | ✓ | ✓ | — |
-| item search | ✓ | ✓ | ✓ | ✓ | ◐ | ◐ | ○ | ○ | ✓ | ✓ | ✓ | — | — | ○ | ✓ | — |
+| item search | ✓ | ✓ | ✓ | ✓ | ◐ | ✓ | ○ | ○ | ✓ | ✓ | ✓ | — | — | ○ | ✓ | — |
 | item related | ○ | ○ | ✓ | ✓ | ✓ | — | ○ | ○ | ◐ | — | ✓ | — | — | — | — | — |
 | item list | ✓ | ◐ | ✓ | ✓ | ✓ | ○ | ○ | — | — | — | ✓ | — | — | — | — | — |
 | item media | ✓ | ✓ | ◐ | ✓ | ✓ | ○ | — | — | — | ✓ | ◐ | — | — | — | — | — |
@@ -101,7 +101,7 @@
 - maoyan `item get`：场次时间、场馆、票价档、售卖状态写在 text 里；--tickets 需要登录
 - douyin `item search`：--type video 走视频频道搜索，其余走综合频道；--type image 只要图文
 - kuaishou `item search`：没有筛选（--sort / --type / --time），只按关键词搜
-- weibo `item search`：只能取第一页（m.weibo.cn 的访客从第二页起要求登录）
+- weibo `item search`：主站 s.weibo.com 综合搜索，登录态下可翻页（cursor 即页码）
 - x `item search`：--type video / image 走媒体搜索，按类型过滤，不能和 --sort latest 一起用
 - jd `item related`：用第一个相关搜索词的搜索结果
 - douyin `item list`：取发布页的作品预览（work_list）；定时未发布的作品 status 为 draft
@@ -140,8 +140,10 @@
 - `item download --qbit-savepath`：mteam
 - `item collect --folder`：douyin、bilibili
 - `item uncollect --folder`：douyin、bilibili
-- `item publish` 不支持的标准选项：xhs --mention --category --price；douyin --category --price；tiktok --title --poi --category --schedule --price；bilibili --image --topic --mention --poi --price；kuaishou --cover --mention --poi --category --price；weibo --title --cover --tag --mention --poi --category --schedule --price；xianyu --video --cover --tag --topic --mention --poi --category --schedule；x --title --cover --tag --topic --mention --poi --category --schedule --price；youtube --image --topic --mention --poi --category --price
+- `item publish` 不支持的标准选项：xhs --mention --category --price；douyin --category --price；tiktok --title --poi --category --schedule --price；bilibili --image --mention --poi --price；kuaishou --cover --mention --poi --category --price；weibo --title --cover --tag --mention --poi --category --schedule --price；xianyu --video --cover --tag --topic --mention --poi --category --schedule；x --title --cover --tag --topic --mention --poi --category --schedule --price；youtube --image --topic --mention --poi --category --price
 - `item publish --visibility` 取值：默认 public / private / friends；xhs public / private；bilibili public / private；weibo public / private / friends / fans；xianyu public；x public；youtube public / private
+- `item publish --original`：xhs
+- `item publish --ai-generated`：xhs、douyin
 - `item publish --poi-name`：xhs、douyin、weibo
 - `item publish --series`：douyin、bilibili
 - `item publish --hotspot`：douyin
@@ -151,6 +153,7 @@
 - `item publish --allow-stitch`：tiktok
 - `item publish --allow-content-reuse`：tiktok
 - `item publish --allow-ai-remix`：tiktok
+- `item publish --topic-name`：bilibili
 - `item publish --cover43`：bilibili
 - `item publish --source`：bilibili
 - `item publish --dynamic`：bilibili
@@ -200,6 +203,7 @@
 - `comment list --label`：douyin
 - `comment list --sort` 取值：bilibili popular / latest
 - `comment add --root`：bilibili
+- `comment add --vote`：bilibili
 
 ## feed 与 keyword
 
@@ -343,7 +347,7 @@
 | 平台 | 命令 |
 |---|---|
 | tiktok | `folder add` ✓ |
-| bilibili | `item edit` ✓ · `item coin` ✓ · `item triple` ✓ · `item subtitles` ✓ · `comment pin` ✓ · `comment unpin` ✓ · `series add` ◐ · `series sort` ◐ · `danmaku list` ✓ · `danmaku send` ✓ · `dynamic publish` ✓ · `dynamic delete` ✓ · `article publish` ✓ · `draft get` ✓ · `draft delete` ✓ |
+| bilibili | `item edit` ✓ · `item coin` ✓ · `item triple` ✓ · `item subtitles` ✓ · `comment pin` ✓ · `comment unpin` ✓ · `series add` ◐ · `series sort` ◐ · `vote create` ◐ · `vote get` ◐ · `danmaku list` ✓ · `danmaku send` ✓ · `dynamic publish` ✓ · `dynamic delete` ✓ · `article publish` ✓ · `draft get` ✓ · `draft delete` ✓ |
 | jd | `order list` ✓ · `cart count` ✓ · `coupon list` ✓ |
 | x | `article publish` ✓ · `article delete` ✓ |
 | youtube | `channel create` ✓ |
